@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Мои заказы | Интернет-аптека{% endblock %}
+{% block content %}
+<h1>Мои заказы</h1>
+{% for o in orders %}
+<section class="panel order">
+  <div class="order-head"><h2>Заказ № {{ o.id }}</h2><span class="badge {{ o.status }}">{{ STATUS_NAMES[o.status] }}</span>
+    <span class="muted">{{ o.created_at.strftime("%d.%m.%Y") }}</span></div>
+  <ul>{% for i in o.items %}<li>{{ i.product_name }}: {{ i.quantity }} × {{ i.price|money }}</li>{% endfor %}</ul>
+  <p>{% if o.delivery_type == "courier" %}Курьер: {{ o.address }}. Доставка {{ o.delivery_price|money }}{% else %}Самовывоз из аптеки{% endif %}</p>
+  <div class="buy"><strong>Итого {{ o.total|money }}</strong>
+    {% if o.status == "new" %}<button class="ghost" data-action="cancel" data-id="{{ o.id }}">Отменить заказ</button>{% endif %}</div>
+</section>
+{% else %}<p class="empty">Заказов пока нет. <a href="/">Перейти в каталог</a></p>{% endfor %}
+{% endblock %}

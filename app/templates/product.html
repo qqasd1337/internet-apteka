@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% import "_macros.html" as m %}
+{% block title %}{{ p.name }} | Интернет-аптека{% endblock %}
+{% block content %}
+<p><a href="/">← Каталог</a></p>
+<div class="panel product">
+  {{ m.picture(p) }}
+  <div>
+    <h1>{{ p.name }}</h1>
+    {% if p.rx_required %}<p><span class="badge rx">По рецепту</span> Выдаётся только в аптеке при предъявлении рецепта.</p>{% endif %}
+    <table class="props">
+      {% if p.substance %}<tr><th>Действующее вещество</th><td>{{ p.substance }}</td></tr>{% endif %}
+      <tr><th>Форма выпуска</th><td>{{ p.form }}</td></tr>
+      <tr><th>Производитель</th><td>{{ p.manufacturer }}</td></tr>
+      <tr><th>Категория</th><td>{{ p.category.name }}</td></tr>
+      <tr><th>В наличии</th><td>{{ p.stock }} шт.</td></tr>
+    </table>
+    <p>{{ p.description }}</p>
+    <div class="buy"><strong class="big">{{ p.price|money }}</strong>
+      {% if p.stock %}<button data-action="add" data-id="{{ p.id }}">В корзину</button>{% else %}<span class="muted">Нет в наличии</span>{% endif %}</div>
+  </div>
+</div>
+{% endblock %}

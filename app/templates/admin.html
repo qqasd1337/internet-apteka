@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Управление | Интернет-аптека{% endblock %}
+{% block content %}
+<h1>Управление аптекой</h1>
+<h2>Заказы</h2>
+<div class="panel scroll"><table class="list">
+  <tr><th>№</th><th>Покупатель</th><th>Состав</th><th>Получение</th><th>Сумма</th><th>Статус</th><th>Действие</th></tr>
+  {% for o in orders %}
+  <tr><td>{{ o.id }}</td><td>{{ o.user.full_name }}<br><span class="muted">{{ o.user.phone }}</span></td>
+    <td>{% for i in o.items %}{{ i.product_name }} × {{ i.quantity }}<br>{% endfor %}</td>
+    <td>{{ o.address or "Самовывоз" }}</td><td>{{ o.total|money }}</td>
+    <td><span class="badge {{ o.status }}">{{ STATUS_NAMES[o.status] }}</span></td>
+    <td>{% for s in transitions[o.status] %}<button class="ghost small" data-action="status" data-id="{{ o.id }}" data-status="{{ s }}">{{ {"assembled": "Собран", "completed": "Выдан", "cancelled": "Отменить"}[s] }}</button> {% endfor %}</td></tr>
+  {% else %}<tr><td colspan="7">Заказов нет</td></tr>{% endfor %}
+</table></div>
+<div class="order-head"><h2>Товары</h2><button data-action="new-product">Добавить товар</button></div>
+<div class="panel scroll"><table class="list">
+  <tr><th>Название</th><th>Категория</th><th>Цена</th><th>Остаток</th><th>Рецепт</th><th></th></tr>
+  {% for p in products %}
+  <tr><td>{{ p.name }}</td><td>{{ p.category.name }}</td><td>{{ p.price|money }}</td><td>{{ p.stock }}</td><td>{{ "Да" if p.rx_required else "Нет" }}</td>
+    <td><button class="link" data-action="edit-product" data-id="{{ p.id }}">Изменить</button> <button class="link" data-action="delete-product" data-id="{{ p.id }}">Удалить</button></td></tr>
+  {% endfor %}
+</table></div>
+<dialog id="product-dialog"><form data-form="product">
+  <h2>Карточка товара</h2>
+  <input type="hidden" name="id">
+  <label>Название<input name="name" minlength="2" maxlength="150" required></label>
+  <label>Категория<select name="category_id">{% for c in categories %}<option value="{{ c.id }}">{{ c.name }}</option>{% endfor %}</select></label>
+  <label>Действующее вещество<input name="substance" maxlength="150"></label>
+  <label>Форма выпуска<input name="form" minlength="2" maxlength="80" required></label>
+  <label>Производитель<input name="manufacturer" minlength="2" maxlength="120" required></label>
+  <label>Описание<textarea name="description" maxlength="2000"></textarea></label>
+  <div class="pair"><label>Цена, ₸<input name="price" type="number" min="1" required></label>
+  <label>Остаток<input name="stock" type="number" min="0" required></label></div>
+  <label class="radio"><input type="checkbox" name="rx_required"> Отпускается по рецепту</label>
+  <div class="buy"><button>Сохранить</button><button type="button" class="ghost" data-action="close-dialog">Закрыть</button></div>
+</form></dialog>
+{% endblock %}

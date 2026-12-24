@@ -1,0 +1,17 @@
+{% macro picture(p) %}
+<div class="pic" aria-hidden="true">
+  <svg viewBox="0 0 80 60">
+  {% if "Прибор" in p.form %}
+    <rect x="14" y="10" width="52" height="40" rx="6"/><rect class="in" x="21" y="17" width="38" height="17" rx="2"/><circle class="in" cx="40" cy="42" r="4"/>
+  {% elif "Капсулы" in p.form %}
+    <rect x="10" y="20" width="60" height="20" rx="10"/><path class="in" d="M40 20h20a10 10 0 0 1 0 20H40z"/>
+  {% elif "Таблетки" in p.form %}
+    <rect x="10" y="10" width="60" height="40" rx="5"/>{% for y in (22, 38) %}{% for x in (22, 40, 58) %}<circle class="in" cx="{{ x }}" cy="{{ y }}" r="6"/>{% endfor %}{% endfor %}
+  {% elif "Суспензия" in p.form or "Спрей" in p.form %}
+    <rect x="33" y="4" width="14" height="10" rx="2"/><rect x="26" y="15" width="28" height="41" rx="5"/><rect class="in" x="26" y="27" width="28" height="17"/>
+  {% else %}
+    <rect x="16" y="8" width="48" height="44" rx="4"/><path class="in" d="M36 18h8v8h8v8h-8v8h-8v-8h-8v-8h8z"/>
+  {% endif %}
+  </svg>
+</div>
+{% endmacro %}

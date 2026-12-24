@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Корзина | Интернет-аптека{% endblock %}
+{% block content %}
+<h1>Корзина</h1>
+{% if cart.items %}
+<div class="two">
+  <div class="panel scroll"><table class="list">
+    <tr><th>Товар</th><th>Цена</th><th>Количество</th><th>Сумма</th><th></th></tr>
+    {% for row in cart.items %}
+    <tr>
+      <td><a href="/product/{{ row.product.id }}">{{ row.product.name }}</a>{% if row.product.rx_required %} <span class="badge rx">По рецепту</span>{% endif %}</td>
+      <td>{{ row.product.price|money }}</td>
+      <td><input class="qty" type="number" min="1" max="{{ [row.product.stock, 99]|min }}" value="{{ row.quantity }}" data-id="{{ row.product.id }}" aria-label="Количество"></td>
+      <td>{{ row.subtotal|money }}</td>
+      <td><button class="link" data-action="remove" data-id="{{ row.product.id }}">Удалить</button></td>
+    </tr>{% endfor %}
+  </table></div>
+  <form class="panel" data-form="order">
+    <h2>Оформление заказа</h2>
+    <label class="radio"><input type="radio" name="delivery_type" value="pickup" checked> Самовывоз из аптеки, бесплатно</label>
+    <label class="radio"><input type="radio" name="delivery_type" value="courier" {{ "disabled" if cart.has_rx }}> Курьер, {{ delivery_price|money }} (от {{ free_from|money }} бесплатно)</label>
+    {% if cart.has_rx %}<p class="note">В корзине есть рецептурный препарат. Доступен только самовывоз: возьмите с собой рецепт.</p>{% endif %}
+    <label>Адрес доставки<input name="address" maxlength="250" placeholder="Улица, дом, квартира" disabled></label>
+    <p class="sum">Товары: <strong>{{ cart.total|money }}</strong></p>
+    <button>Оформить заказ</button>
+  </form>
+</div>
+{% else %}<p class="empty">Корзина пуста. <a href="/">Перейти в каталог</a></p>{% endif %}
+{% endblock %}

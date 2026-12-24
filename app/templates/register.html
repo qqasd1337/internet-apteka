@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Регистрация | Интернет-аптека{% endblock %}
+{% block content %}
+<form class="panel narrow" data-form="register">
+  <h1>Регистрация</h1>
+  <label>Имя и фамилия<input name="full_name" minlength="2" required autocomplete="name"></label>
+  <label>Телефон<input name="phone" pattern="\+7\d{10}" placeholder="+77001234567" title="Формат: +77001234567" required autocomplete="tel"></label>
+  <label>Email<input name="email" type="email" required autocomplete="email"></label>
+  <label>Пароль, не менее 8 символов<input name="password" type="password" minlength="8" maxlength="72" required autocomplete="new-password"></label>
+  <button>Создать учётную запись</button>
+</form>
+{% endblock %}

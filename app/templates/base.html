@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Интернет-аптека{% endblock %}</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-row">
+    <a class="logo" href="/"><span class="cross">+</span> Интернет-аптека</a>
+    <nav>
+      <a href="/">Каталог</a>
+      {% if user %}
+        <a href="/cart">Корзина <b id="cart-count">{{ cart_count }}</b></a>
+        <a href="/orders">Мои заказы</a>
+        {% if user.role == "admin" %}<a href="/admin">Управление</a>{% endif %}
+        <button class="link" data-action="logout">Выйти</button>
+      {% else %}
+        <a href="/login">Войти</a>
+        <a href="/register">Регистрация</a>
+      {% endif %}
+    </nav>
+  </div>
+</header>
+<main class="wrap">{% block content %}{% endblock %}</main>
+<footer class="wrap">Учебный проект. Товары и цены условные. Самолечение может быть вредным для здоровья.</footer>
+<div id="toast" role="status"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>
